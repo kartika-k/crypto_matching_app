@@ -30,7 +30,7 @@ A high-performance, in-memory cryptocurrency order matching engine built with Fa
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/kartika-k/crypto_matching_app.git
    cd cryptocurrency-matching-engine
    ```
 
@@ -295,8 +295,6 @@ The engine provides comprehensive error handling:
 4. Ensure all tests pass
 5. Submit a pull request
 
-## License
-
 This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## Support
@@ -305,3 +303,4 @@ For questions or issues, please:
 1. Check the documentation
 2. Review existing issues
 3. Create a new issue with detailed information
+
