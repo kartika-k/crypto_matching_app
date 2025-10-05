@@ -1,0 +1,717 @@
+{
+	"info": {
+		"_postman_id": "crypto-matching-engine-collection",
+		"name": "Cryptocurrency Matching Engine API",
+		"description": "Comprehensive API testing collection for the high-performance cryptocurrency matching engine with REG NMS-inspired principles",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "crypto-matching-engine"
+	},
+	"item": [
+		{
+			"name": "Health & System",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check if the matching engine service is healthy"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Supported Symbols",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/symbols",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"symbols"
+							]
+						},
+						"description": "Get list of supported trading symbols"
+					},
+					"response": []
+				}
+			],
+			"description": "System health and configuration endpoints"
+		},
+		{
+			"name": "Order Management",
+			"item": [
+				{
+					"name": "Submit Limit Buy Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('order_id', response.order_id);",
+									"    console.log('Order ID saved:', response.order_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client1\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"1.0\",\n    \"price\": \"50000.00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Submit a limit buy order"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Limit Sell Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('sell_order_id', response.order_id);",
+									"    console.log('Sell Order ID saved:', response.order_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client2\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"sell\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"2.0\",\n    \"price\": \"51000.00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Submit a limit sell order"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Market Buy Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client3\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"market\",\n    \"quantity\": \"1.5\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Submit a market buy order (no price required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit IOC Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client4\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"ioc\",\n    \"quantity\": \"2.0\",\n    \"price\": \"52000.00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Submit an Immediate or Cancel (IOC) order"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit FOK Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client5\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"fok\",\n    \"quantity\": \"1.0\",\n    \"price\": \"53000.00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Submit a Fill or Kill (FOK) order"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/orders/{{order_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								"{{order_id}}"
+							]
+						},
+						"description": "Get details of a specific order using the order_id variable"
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/orders/{{order_id}}/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								"{{order_id}}",
+								"cancel"
+							]
+						},
+						"description": "Cancel a specific order using the order_id variable"
+					},
+					"response": []
+				}
+			],
+			"description": "Order submission and management endpoints"
+		},
+		{
+			"name": "Market Data",
+			"item": [
+				{
+					"name": "Get Best Bid/Offer (BBO)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/marketdata/BTCUSD/bbo",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"marketdata",
+								"BTCUSD",
+								"bbo"
+							]
+						},
+						"description": "Get the best bid and offer for BTCUSD"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Book Depth (5 levels)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/marketdata/BTCUSD/depth?levels=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"marketdata",
+								"BTCUSD",
+								"depth"
+							],
+							"query": [
+								{
+									"key": "levels",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Get order book depth for BTCUSD with 5 levels"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order Book Depth (10 levels)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/marketdata/BTCUSD/depth?levels=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"marketdata",
+								"BTCUSD",
+								"depth"
+							],
+							"query": [
+								{
+									"key": "levels",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get order book depth for BTCUSD with 10 levels"
+					},
+					"response": []
+				},
+				{
+					"name": "Get ETHUSD BBO",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/marketdata/ETHUSD/bbo",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"marketdata",
+								"ETHUSD",
+								"bbo"
+							]
+						},
+						"description": "Get the best bid and offer for ETHUSD"
+					},
+					"response": []
+				}
+			],
+			"description": "Market data and order book information endpoints"
+		},
+		{
+			"name": "Error Testing",
+			"item": [
+				{
+					"name": "Invalid Symbol",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client1\",\n    \"symbol\": \"INVALID\",\n    \"side\": \"buy\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"1.0\",\n    \"price\": \"50000.00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Test error handling with invalid symbol"
+					},
+					"response": []
+				},
+				{
+					"name": "Missing Price for Limit Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"client_id\": \"client1\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"1.0\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Test error handling when price is missing for limit order"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Order ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/orders/123e4567-e89b-12d3-a456-426614174000",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"orders",
+								"123e4567-e89b-12d3-a456-426614174000"
+							]
+						},
+						"description": "Test error handling with non-existent order ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Depth Levels",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/marketdata/BTCUSD/depth?levels=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"marketdata",
+								"BTCUSD",
+								"depth"
+							],
+							"query": [
+								{
+									"key": "levels",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Test error handling with invalid depth levels"
+					},
+					"response": []
+				}
+			],
+			"description": "Error handling and validation testing"
+		},
+		{
+			"name": "Trading Scenarios",
+			"item": [
+				{
+					"name": "Scenario 1: Basic Matching",
+					"item": [
+						{
+							"name": "1. Add Sell Order",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"if (pm.response.code === 200) {",
+											"    const response = pm.response.json();",
+											"    pm.collectionVariables.set('scenario1_sell_order_id', response.order_id);",
+											"    console.log('Scenario 1 - Sell Order ID:', response.order_id);",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"client_id\": \"scenario1_seller\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"sell\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"2.0\",\n    \"price\": \"50000.00\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/orders",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Add Matching Buy Order",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"if (pm.response.code === 200) {",
+											"    const response = pm.response.json();",
+											"    pm.collectionVariables.set('scenario1_buy_order_id', response.order_id);",
+											"    console.log('Scenario 1 - Buy Order ID:', response.order_id);",
+											"    console.log('Scenario 1 - Trades Generated:', response.message);",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"client_id\": \"scenario1_buyer\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"1.5\",\n    \"price\": \"51000.00\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/orders",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "3. Check Order Book State",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/marketdata/BTCUSD/depth?levels=5",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"marketdata",
+										"BTCUSD",
+										"depth"
+									],
+									"query": [
+										{
+											"key": "levels",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"description": "Basic order matching scenario"
+				},
+				{
+					"name": "Scenario 2: Market Order Execution",
+					"item": [
+						{
+							"name": "1. Add Multiple Sell Orders",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"client_id\": \"scenario2_seller1\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"sell\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"1.0\",\n    \"price\": \"50000.00\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/orders",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Add Second Sell Order",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"client_id\": \"scenario2_seller2\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"sell\",\n    \"order_type\": \"limit\",\n    \"quantity\": \"2.0\",\n    \"price\": \"51000.00\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/orders",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "3. Execute Market Buy Order",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"client_id\": \"scenario2_buyer\",\n    \"symbol\": \"BTCUSD\",\n    \"side\": \"buy\",\n    \"order_type\": \"market\",\n    \"quantity\": \"2.5\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/orders",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"description": "Market order execution against multiple price levels"
+				}
+			],
+			"description": "Complete trading scenarios to test order matching logic"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set base URL if not already set",
+					"if (!pm.collectionVariables.get('base_url')) {",
+					"    pm.collectionVariables.set('base_url', 'http://localhost:8000');",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global test script",
+					"pm.test('Response time is less than 1000ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+					"});",
+					"",
+					"pm.test('Response has valid JSON', function () {",
+					"    pm.response.to.be.json;",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "order_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "sell_order_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
